@@ -45,7 +45,7 @@ create_table_fact <- function(df, dev, transl) {
     } else {
       pvl <- tryCatch(
           fisher.test(tab_xy, simulate.p.value = TRUE)$p.value,
-          error = function(e) "не возможно расчитать"
+          error = function(e) 1
         )
     }
     
