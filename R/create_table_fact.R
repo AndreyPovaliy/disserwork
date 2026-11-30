@@ -43,7 +43,10 @@ create_table_fact <- function(df, dev, transl) {
     if (all(tab_xy > 5)) {
       pvl <- chisq.test(tab_xy, simulate.p.value = TRUE)$p.value
     } else {
-      pvl <- fisher.test(tab_xy, simulate.p.value = TRUE)$p.value
+      pvl <- tryCatch(
+          fisher.test(tab_xy, simulate.p.value = TRUE)$p.value,
+          error = function(e) "не возможно расчитать"
+        )
     }
     
     # --- сборка таблицы ---
